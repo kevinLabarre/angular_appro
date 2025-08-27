@@ -1,0 +1,9 @@
+<div>
+  <app-account-table [accounts]="respApi().data" />
+
+  <div class="w-fit m-auto mt-4">
+    <p-button [disabled]="!respApi().prev" class="mr-2 " label="Précédent" (click)="handleClick('previous')" />
+    <p-button [disabled]="!respApi().next" label="next" (click)="handleClick('next')" />
+  </div>
+
+</div>

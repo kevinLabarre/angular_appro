@@ -1,0 +1,31 @@
+<section>
+  <p-table [value]="respApi().data" [paginator]="true" [rows]="5" [first]="itemPaginations().first"
+    [showCurrentPageReport]="true" [tableStyle]="{ 'min-width': '50rem' }" [lazy]="true"
+    [totalRecords]="respApi().items" currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    (onPage)="pageChange($event)" [rowsPerPageOptions]="[1,2,5]">
+    <ng-template #header>
+      <tr>
+        <th>firstName</th>
+        <th>lastName</th>
+        <th>email</th>
+        <th>role</th>
+        <th>accountNumber</th>
+        <th>solde</th>
+        <th>lastTransactionDate</th>
+        <th>accountType</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-account>
+      <tr>
+        <td>{{account.firstName}}</td>
+        <td>{{account.lastName}}</td>
+        <td>{{account.email}}</td>
+        <td>{{account.role}}</td>
+        <td>{{account.accountNumber}}</td>
+        <td>{{account.solde | currency:'EUR'}}</td>
+        <td>{{account.lastTransactionDate | date}}</td>
+        <td>{{account.accountType}}</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</section>

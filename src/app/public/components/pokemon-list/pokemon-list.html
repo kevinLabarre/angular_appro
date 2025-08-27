@@ -1,0 +1,7 @@
+<section class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+  @for (poke of pokemons; track poke.id) {
+  <app-pokemon-card id="pokeCard" [pokemon]="poke" />
+  } @empty {
+  <p id="notFoundMessage">Aucun pokemon trouvé</p>
+  }
+</section>

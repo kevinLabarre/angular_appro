@@ -1,0 +1,30 @@
+<h1>Présence</h1>
+<a class="font-bold underline" href="https://moncompte.dawan.fr/connexion">https://moncompte.dawan.fr/connexion</a>
+<!-- _______________________________ -->
+
+
+<!-- Exemple avec pagination -->
+<h1>Solution avec pagination</h1>
+<section class="p-4 m-4 border border-black">
+  <app-account-list-paginate />
+  <br>
+  <app-account-list-paginate-with-effect />
+</section>
+
+<!-- Exemple avec le pipe async -->
+<h1>Solution 1</h1>
+<section class="p-4 m-4 border border-black">
+  @if(accountsObsevable$ | async; as accs){
+  <app-account-table [accounts]="accs" />
+  }
+</section>
+
+<!-- Exemple 2 (sans le pipe) -->
+<h1>Solution 2</h1>
+<section class="p-4 m-4 border border-black">
+  @if(accounts.length > 0) {
+  @for (acc of accounts; track acc.id) {
+  <p>{{acc | json}}</p>
+  }
+  }
+</section>
